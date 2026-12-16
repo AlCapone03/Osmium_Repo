@@ -1,0 +1,1440 @@
+/* Avklare data per leilighet – felles stil for alle sidene */
+
+:root {
+  --orange: #f33916;
+  --orange-mork: #c82a0d;
+  --orange-lys: #fdf1ef;
+  --tekst: #23222f;
+  --tekst-dempet: #5f5d6e;
+  --tekst-svak: #7a7889;
+  --lilla: #5a50c8;
+  --lilla-lys: #efeefc;
+  --lilla-mid: #e6e4f8;
+  --gra-kort: #f6f6fa;
+  --kant: #e4e3ec;
+  --krem: #fff4e6;
+  --brun: #6b4a12;
+  --mork-boble: #0d1b33;
+  --radius: 16px;
+  --radius-stor: 20px;
+  --skygge: 0 6px 24px rgba(30, 28, 60, 0.08);
+  font-size: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--tekst);
+  background: #fff;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--lilla);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  width: min(1072px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.wrap--smal {
+  width: min(960px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.skjult {
+  display: none !important;
+}
+
+/* ---------- Toppfelt ---------- */
+
+.toppfelt {
+  background: var(--orange);
+  color: #fff;
+}
+
+.toppfelt__inner {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo img {
+  width: 96px;
+  height: auto;
+}
+
+.meny {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 17px;
+}
+
+.meny a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.meny a:hover,
+.meny a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.knapp-registrer {
+  background: var(--orange-mork);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 14px 24px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.knapp-registrer:hover {
+  background: #a92008;
+}
+
+.toppfelt__midt {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.toppfelt__midt:hover {
+  text-decoration: underline;
+}
+
+.toppfelt__dato {
+  font-size: 15px;
+  opacity: 0.95;
+}
+
+/* ---------- Generelle elementer ---------- */
+
+.knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.knapp:active {
+  transform: scale(0.98);
+}
+
+.knapp--primar {
+  background: var(--orange);
+  color: #fff;
+  padding: 14px 24px;
+  font-size: 17px;
+}
+
+.knapp--primar:hover {
+  background: #d93210;
+}
+
+.knapp--hvit {
+  background: #fff;
+  color: var(--tekst);
+  border: 1px solid var(--kant);
+  padding: 14px 24px;
+  font-size: 17px;
+}
+
+.knapp--hvit:hover {
+  background: #fafafa;
+}
+
+.knapp--interesse {
+  background: #eceefb;
+  color: var(--tekst);
+  font-weight: 500;
+  padding: 10px 18px;
+  width: 100%;
+  font-size: 16px;
+}
+
+.knapp--interesse:hover {
+  background: #e0e3f8;
+}
+
+.knapp--interesse[aria-pressed="true"] {
+  background: #e3f3e6;
+  color: #1f6b33;
+}
+
+.etikett {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--lilla);
+}
+
+.pille {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pille--lilla {
+  background: var(--lilla-lys);
+  color: var(--lilla);
+}
+
+.pille--krem {
+  background: var(--krem);
+  color: var(--brun);
+}
+
+.seksjon-tittel {
+  display: inline-block;
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--orange);
+  margin-bottom: 20px;
+}
+
+/* ---------- Forside ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 48px;
+  align-items: center;
+  padding: 64px 0 56px;
+}
+
+.intro h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.intro p {
+  color: var(--tekst-dempet);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+.intro p + p {
+  margin-top: 16px;
+}
+
+.intro__bilde {
+  justify-self: center;
+  width: 198px;
+}
+
+.prosjekter-tittel {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.faner {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fane {
+  border: 0;
+  background: #f3f3f5;
+  color: var(--tekst-dempet);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.fane:hover {
+  background: #e9e9ee;
+}
+
+.fane[aria-pressed="true"] {
+  background: var(--orange);
+  color: #fff;
+}
+
+.fane--kart {
+  background: var(--orange);
+  color: #fff;
+}
+
+.fane--kart:hover {
+  background: #d93210;
+}
+
+/* Budsjettslider */
+
+.budsjett {
+  background: var(--orange-lys);
+  border-radius: var(--radius-stor);
+  padding: 28px 32px 24px;
+  margin-bottom: 64px;
+}
+
+.budsjett__topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.budsjett h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.budsjett__antall {
+  color: var(--orange);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.budsjett__hjelp {
+  color: var(--tekst-dempet);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.slider {
+  position: relative;
+  padding-top: 76px;
+  margin-top: 8px;
+}
+
+.slider__boble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
+  background: var(--mork-boble);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 20px;
+  text-align: center;
+  min-width: 240px;
+  pointer-events: none;
+  transition: left 0.08s ease-out;
+}
+
+.slider__belop {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.slider__euro {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.slider input[type="range"] {
+  --fyll: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.slider input[type="range"]:focus {
+  outline: none;
+}
+
+.slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--orange) 0 var(--fyll), #f1d9d4 var(--fyll) 100%);
+}
+
+.slider input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #f1d9d4;
+}
+
+.slider input[type="range"]::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--orange);
+}
+
+.slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid var(--orange);
+  cursor: grab;
+  transition: transform 0.12s;
+}
+
+.slider input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid var(--orange);
+  cursor: grab;
+}
+
+.slider input[type="range"]:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.12);
+}
+
+.slider input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(243, 57, 22, 0.25);
+}
+
+.slider__grenser {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--tekst-dempet);
+  margin-top: 18px;
+}
+
+.budsjett__notat {
+  font-size: 12px;
+  color: var(--tekst-dempet);
+  margin-top: 14px;
+}
+
+/* Prosjektkort */
+
+.kortseksjon {
+  margin-bottom: 56px;
+}
+
+.kortrad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.prosjektkort {
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--skygge);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.prosjektkort:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(30, 28, 60, 0.13);
+}
+
+.prosjektkort__bilde {
+  position: relative;
+  aspect-ratio: 304 / 290;
+  background: var(--lilla-mid);
+}
+
+.prosjektkort__bilde img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prosjektkort__sted {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.prosjektkort__innhold {
+  padding: 18px 16px 16px;
+}
+
+.prosjektkort h4 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Gjør hele kortet klikkbart via lenken i tittelen */
+.prosjektkort h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prosjektkort h4 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.prosjektkort__pris {
+  color: var(--orange);
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.prosjektkort__notat {
+  font-size: 12px;
+  color: var(--tekst-dempet);
+  margin-top: 4px;
+}
+
+.prosjektkort__tekst {
+  font-size: 13px;
+  color: var(--tekst-dempet);
+  margin: 10px 0 14px;
+}
+
+.prosjektkort .knapp--interesse {
+  position: relative;
+  z-index: 1;
+}
+
+.tom-melding {
+  background: var(--gra-kort);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  color: var(--tekst-dempet);
+  font-size: 15px;
+}
+
+/* Områdekort */
+
+.omrader-notat {
+  font-size: 13px;
+  color: var(--tekst-dempet);
+  margin: -6px 0 20px;
+}
+
+.omraderad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.omradekort {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--skygge);
+  overflow: hidden;
+}
+
+.omradekort__bilde {
+  aspect-ratio: 222 / 220;
+  background: #dfe6f2;
+  color: #5d6b82;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.omradekort__innhold {
+  padding: 16px 12px 14px;
+}
+
+.omradekort h4 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.omradekort p {
+  font-size: 13px;
+  color: var(--tekst-dempet);
+  margin: 6px 0 12px;
+}
+
+.tips {
+  padding: 24px 0 96px;
+}
+
+.tips h3 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.knapp--tips {
+  background: var(--orange);
+  color: #fff;
+  padding: 10px 18px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+/* Bunnfelt */
+
+.bunnfelt {
+  background: var(--orange);
+  color: #fff;
+  border-radius: 40px 40px 0 0;
+  padding: 48px 0 40px;
+}
+
+.bunnfelt .logo img {
+  width: 154px;
+}
+
+.bunnfelt__kolonner {
+  display: flex;
+  gap: 72px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.bunnfelt h5 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bunnfelt ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bunnfelt li {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.bunnfelt a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.bunnfelt a:hover {
+  text-decoration: underline;
+}
+
+.bunnfelt__folg {
+  margin-top: 32px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.bunnfelt__org {
+  margin-top: 24px;
+  font-size: 12px;
+}
+
+/* ---------- Prosjektsider og interessekategorier ---------- */
+
+.hode {
+  padding: 44px 0 0;
+}
+
+.hode__topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.hode__nr {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tekst-dempet);
+}
+
+.hode h1 {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 22px;
+}
+
+.hode__sted {
+  color: var(--lilla);
+  font-size: 20px;
+  margin-top: 16px;
+}
+
+.hode__ingress {
+  color: var(--tekst-dempet);
+  font-size: 20px;
+  margin-top: 14px;
+}
+
+.toppblokk {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.hovedbilde {
+  background: var(--lilla-lys);
+  border-radius: var(--radius-stor);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.hovedbilde img {
+  max-height: 432px;
+  object-fit: cover;
+}
+
+.bildetekst {
+  font-size: 13px;
+  color: var(--tekst-dempet);
+  margin-top: 14px;
+}
+
+.prisboks {
+  background: var(--lilla-lys);
+  border-radius: var(--radius-stor);
+  padding: 28px;
+}
+
+.prisboks h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.prisboks p {
+  color: var(--tekst-dempet);
+  font-size: 16px;
+  margin-top: 14px;
+}
+
+.prisboks__fakta {
+  margin-top: 16px;
+  font-size: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.prisboks .knapp {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.prisboks .knapp + .knapp {
+  margin-top: 16px;
+}
+
+.prisboks__liten {
+  font-size: 13px !important;
+  margin-top: 16px !important;
+}
+
+.prisboks--krem {
+  background: var(--krem);
+  color: var(--brun);
+}
+
+.prisboks--krem h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 0;
+  color: var(--brun);
+}
+
+.prisboks--krem p {
+  color: var(--brun);
+  line-height: 1.65;
+}
+
+.seksjon {
+  padding: 64px 0 0;
+}
+
+.seksjon > .wrap > h2,
+.seksjon h2.stor {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.seksjon__ingress {
+  color: var(--tekst-dempet);
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+.varsel {
+  background: var(--krem);
+  color: var(--brun);
+  border-radius: var(--radius);
+  padding: 22px 24px 26px;
+  margin-top: 24px;
+}
+
+.varsel .etikett {
+  color: var(--brun);
+  font-size: 13px;
+}
+
+.varsel .varsel__tittel {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.varsel p {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.nokkelgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.nokkelkort {
+  background: var(--gra-kort);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  min-height: 158px;
+}
+
+.nokkelkort__navn {
+  font-size: 14px;
+  color: var(--tekst-dempet);
+}
+
+.nokkelkort__verdi {
+  font-size: 20px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.nokkelkort .etikett {
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.fakta {
+  font-size: 15px;
+  margin-top: 24px;
+  line-height: 1.7;
+}
+
+.fakta--dempet {
+  color: var(--tekst-svak);
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* Estimert pris */
+
+.estimat {
+  background: var(--lilla-lys);
+  margin-top: 32px;
+  padding: 48px 0 40px;
+}
+
+.estimat h2 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.estimat > .wrap > .etikett {
+  margin-top: 16px;
+}
+
+.estimatkort {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: center;
+}
+
+.estimatkort__pris {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.estimatkort__under {
+  color: var(--tekst-dempet);
+  font-size: 18px;
+  margin-top: 8px;
+}
+
+.estimatkort__liten {
+  color: var(--tekst-dempet);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.intervall__navn {
+  font-size: 14px;
+  color: var(--tekst-dempet);
+}
+
+.intervall__verdi {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--lilla);
+  margin-top: 4px;
+}
+
+.intervall__notat {
+  font-size: 14px;
+  color: var(--tekst-dempet);
+  margin-top: 8px;
+}
+
+.estimat h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 36px;
+}
+
+.estimat__grunnlag {
+  font-size: 14px;
+  color: var(--tekst-dempet);
+  margin-top: 16px;
+}
+
+.tabell {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 24px;
+  font-size: 15px;
+}
+
+.tabell th {
+  background: var(--lilla-mid);
+  text-align: left;
+  font-weight: 500;
+  padding: 16px 24px;
+}
+
+.tabell td {
+  padding: 18px 24px;
+  vertical-align: middle;
+}
+
+.tabell tbody tr:nth-child(even) {
+  background: #f8f8fb;
+}
+
+.tabell__navn {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.tabell__info {
+  font-size: 13px;
+  color: var(--tekst-dempet);
+  margin-top: 2px;
+}
+
+.tabell__pris {
+  font-weight: 600;
+}
+
+.tabell__m2 {
+  color: var(--lilla);
+}
+
+.metode {
+  font-size: 16px;
+  margin-top: 16px;
+  line-height: 1.7;
+}
+
+.metode--dempet {
+  color: var(--tekst-dempet);
+  font-size: 15px;
+}
+
+.kilder {
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+.kilder__tittel {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.kilder a {
+  display: block;
+  margin: 8px 0;
+  word-break: break-all;
+  text-decoration: none;
+}
+
+.kilder a:hover {
+  text-decoration: underline;
+}
+
+.kilder__notat {
+  color: var(--tekst-dempet);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* Om prosjektet */
+
+.sitat {
+  border-left: 3px solid var(--kant);
+  padding: 8px 0 8px 24px;
+  font-size: 20px;
+  margin-top: 28px;
+}
+
+.liste {
+  border: 1px solid var(--kant);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.liste__rad {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  font-size: 17px;
+}
+
+.liste__rad:nth-child(even) {
+  background: #f8f8fb;
+}
+
+.liste__rad span:last-child {
+  color: var(--tekst-dempet);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.notat {
+  font-size: 14px;
+  color: var(--tekst-dempet);
+  margin-top: 20px;
+}
+
+.dokgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.dokkort {
+  border: 1px solid var(--kant);
+  border-radius: var(--radius);
+  padding: 24px;
+  min-height: 182px;
+}
+
+.dokkort h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dokkort p {
+  color: var(--tekst-dempet);
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.dokkort .dokkort__status {
+  color: var(--lilla);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.sjekkgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.sjekkort {
+  background: var(--gra-kort);
+  border-radius: var(--radius);
+  padding: 26px 24px 32px;
+}
+
+.sjekkort h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sjekkort p {
+  color: var(--tekst-dempet);
+  font-size: 16px;
+  margin-top: 12px;
+  line-height: 1.65;
+}
+
+.spor-tittel {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.infoboks {
+  background: var(--lilla-lys);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-top: 28px;
+}
+
+.infoboks strong {
+  display: block;
+  color: var(--lilla);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.infoboks p {
+  color: var(--tekst-dempet);
+  margin-top: 8px;
+}
+
+/* Bunnen av prosjektsidene */
+
+.kontakt {
+  background: var(--lilla-lys);
+  margin-top: 32px;
+  padding: 44px 0 48px;
+}
+
+.kontakt__grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+
+.kontakt h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.kontakt__epost {
+  display: inline-block;
+  font-size: 20px;
+  margin-top: 16px;
+  text-decoration: none;
+}
+
+.kontakt__epost:hover {
+  text-decoration: underline;
+}
+
+.kontakt p {
+  color: var(--tekst-dempet);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.kontakt .kontakt__kilde {
+  color: var(--tekst);
+  margin-top: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.kontakt__lenke {
+  display: block;
+  font-size: 13px;
+  margin-top: 14px;
+  word-break: break-all;
+  text-decoration: none;
+}
+
+.kontakt__lenke:hover {
+  text-decoration: underline;
+}
+
+.kontakt__liten {
+  font-size: 13px !important;
+}
+
+/* ---------- Interesseområder ---------- */
+
+.typegrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.typekort {
+  background: var(--lilla-lys);
+  border-radius: var(--radius);
+  padding: 28px 24px 32px;
+}
+
+.typekort .typekort__tall {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--lilla);
+  line-height: 1;
+}
+
+.typekort h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.typekort p {
+  font-size: 15px;
+  color: var(--tekst-dempet);
+  margin-top: 12px;
+}
+
+.prosjektliste {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.prosjektlinje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--kant);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.prosjektlinje:hover {
+  border-color: var(--lilla);
+  background: #fbfbff;
+}
+
+.prosjektlinje strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.prosjektlinje span {
+  color: var(--tekst-dempet);
+}
+
+.prosjektlinje em {
+  font-style: normal;
+  color: var(--lilla);
+  font-weight: 500;
+}
+
+.byrgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.bykort {
+  background: var(--gra-kort);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.bykort h3 {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.bykort .etikett {
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 8px;
+}
+
+.bykort p {
+  font-size: 15px;
+  color: var(--tekst-dempet);
+  margin-top: 10px;
+}
+
+.forklaring h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 28px;
+}
+
+.forklaring p {
+  color: var(--tekst-dempet);
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 900px) {
+  .meny a:not(.knapp-registrer) {
+    display: none;
+  }
+
+  .toppfelt__dato {
+    display: none;
+  }
+
+  .intro,
+  .toppblokk,
+  .estimatkort,
+  .kontakt__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro__bilde {
+    justify-self: start;
+  }
+
+  .kortrad,
+  .dokgrid,
+  .typegrid,
+  .byrgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .omraderad,
+  .nokkelgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hode h1 {
+    font-size: 40px;
+  }
+
+  .tabell th:nth-child(4),
+  .tabell td:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .kortrad,
+  .dokgrid,
+  .typegrid,
+  .byrgrid,
+  .sjekkgrid,
+  .omraderad {
+    grid-template-columns: 1fr;
+  }
+
+  .prosjekter-tittel {
+    font-size: 38px;
+  }
+
+  .budsjett {
+    padding: 24px 18px;
+  }
+
+  .slider__boble {
+    min-width: 180px;
+  }
+
+  .tabell th:nth-child(2),
+  .tabell td:nth-child(2) {
+    display: none;
+  }
+
+  .tabell th,
+  .tabell td {
+    padding: 14px 14px;
+  }
+
+  .liste__rad {
+    font-size: 15px;
+  }
+}

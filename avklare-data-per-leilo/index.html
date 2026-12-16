@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prosjekter med budsjettslider – Eier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="toppfelt">
+    <div class="wrap toppfelt__inner">
+      <a class="logo" href="index.html" aria-label="Eier – til forsiden"><img src="bilder/logo-hvit.png" alt="Eier"></a>
+      <nav class="meny" aria-label="Hovedmeny">
+        <a href="index.html" aria-current="page">Prosjekter</a>
+        <a href="#">Aktuelt</a>
+        <a href="#">Ambassadører</a>
+        <a href="#">Modellen</a>
+        <a href="#">Om oss</a>
+        <a class="knapp-registrer" href="#">Registrer nå →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap--smal intro">
+      <div>
+        <h2>Å melde interesse</h2>
+        <p>Når du melder interesse for et prosjekt, betyr det at du ønsker å holde deg oppdatert og ha mulighet til å bli en del av det.</p>
+        <p>Det er helt uforpliktende og gir deg fordelen av å få viktig informasjon først – før salget starter. Jo tidligere du viser interesse, desto bedre innsikt får du i prosjektet, og du kan være med å påvirke!</p>
+      </div>
+      <img class="intro__bilde" src="bilder/melde-interesse.png" alt="" width="198" height="210">
+    </section>
+
+    <section class="wrap--smal">
+      <h1 class="prosjekter-tittel">Prosjekter</h1>
+
+      <div class="filter">
+        <div class="faner" role="group" aria-label="Filtrer prosjekter">
+          <button class="fane" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+          <button class="fane" type="button" data-filter="bolig" aria-pressed="false">Boligprosjekter</button>
+          <a class="fane" href="interesseomrader.html">Områder</a>
+          <button class="fane" type="button" data-filter="ferie" aria-pressed="false">Ferieboliger og hytter</button>
+        </div>
+        <a class="fane fane--kart" href="#">Se i kart</a>
+      </div>
+
+      <div class="budsjett">
+        <div class="budsjett__topp">
+          <h3 id="budsjett-tittel">Hva er budsjettet ditt?</h3>
+          <span class="budsjett__antall" id="budsjett-antall" aria-live="polite">5 av 5 passer budsjettet</span>
+        </div>
+        <p class="budsjett__hjelp">Dra prikken eller klikk på linjen for å velge budsjett. Du ser boligene med estimert pris innenfor budsjettet.</p>
+
+        <div class="slider">
+          <div class="slider__boble" id="slider-boble" aria-hidden="true">
+            <span class="slider__belop" id="slider-belop">8 000 000 kr</span>
+            <span class="slider__euro" id="slider-euro">≈ 748 000 EUR</span>
+          </div>
+          <input type="range" id="budsjett-slider" min="2000000" max="8000000" step="500000" value="8000000" aria-labelledby="budsjett-tittel">
+          <div class="slider__grenser"><span>2 mill. kr</span><span>8 mill. kr</span></div>
+        </div>
+
+        <p class="budsjett__notat">Prisene er markedsestimater, ikke priser fra Eier. Euro er omregnet med 1 EUR = 10,6955 kr (Norges Bank, 8.12.2026).</p>
+      </div>
+
+      <section class="kortseksjon" data-kategori="bolig" data-budsjettseksjon>
+        <h2 class="seksjon-tittel">Kommende prosjekter</h2>
+        <div class="kortrad">
+          <article class="prosjektkort" data-pris="5500000">
+            <div class="prosjektkort__bilde">
+              <img src="bilder/vevelstadsaga.jpg" alt="Flyfoto over Langhus" loading="lazy">
+              <span class="prosjektkort__sted">Langhus</span>
+            </div>
+            <div class="prosjektkort__innhold">
+              <h4><a href="vevelstadsaga.html">Vevelstadsaga</a></h4>
+              <p class="prosjektkort__pris">Ca. 5 500 000 kr</p>
+              <p class="prosjektkort__notat">Markedsestimat</p>
+              <p class="prosjektkort__tekst">Omkring 800 leiligheter på Vevelstadsaga i Langhus.</p>
+              <button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button>
+            </div>
+          </article>
+
+          <article class="prosjektkort" data-pris="3740000">
+            <div class="prosjektkort__bilde">
+              <img src="bilder/ambera-duquesa.jpg" alt="Illustrasjon av Ambera Duquesa med basseng" loading="lazy">
+              <span class="prosjektkort__sted">Costa del Sol – Spania</span>
+            </div>
+            <div class="prosjektkort__innhold">
+              <h4><a href="ambera-duquesa.html">Ambera Duquesa</a></h4>
+              <p class="prosjektkort__pris">Ca. 3 740 000 kr</p>
+              <p class="prosjektkort__notat">Omregnet fra ca. 350 000 EUR · estimat</p>
+              <p class="prosjektkort__tekst">Prosjektet blir lansert basert på etterspørsel.</p>
+              <button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button>
+            </div>
+          </article>
+
+          <article class="prosjektkort" data-pris="5800000">
+            <div class="prosjektkort__bilde">
+              <img src="bilder/sollihogda.jpg" alt="Illustrasjon av Sollihøgda Plussby om kvelden" loading="lazy">
+              <span class="prosjektkort__sted">Sollihøgda</span>
+            </div>
+            <div class="prosjektkort__innhold">
+              <h4><a href="sollihogda-plussby.html">Sollihøgda Plussby</a></h4>
+              <p class="prosjektkort__pris">Ca. 5 800 000 kr</p>
+              <p class="prosjektkort__notat">Markedsestimat</p>
+              <p class="prosjektkort__tekst">På Sollihøgda bygges Europas første plussby.</p>
+              <button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button>
+            </div>
+          </article>
+        </div>
+        <p class="tom-melding skjult">Ingen av de kommende prosjektene passer budsjettet ditt. Prøv å dra prikken lenger til høyre.</p>
+      </section>
+
+      <section class="kortseksjon" data-kategori="ferie" data-budsjettseksjon>
+        <h2 class="seksjon-tittel">Ferieboliger og hytter</h2>
+        <div class="kortrad">
+          <article class="prosjektkort" data-pris="6000000">
+            <div class="prosjektkort__bilde">
+              <img src="bilder/hytter.jpg" alt="Hytte ved et vann i solnedgang" loading="lazy">
+            </div>
+            <div class="prosjektkort__innhold">
+              <h4><a href="hytter.html">Hytter</a></h4>
+              <p class="prosjektkort__pris">Ca. 6 000 000 kr</p>
+              <p class="prosjektkort__notat">Markedsestimat</p>
+              <p class="prosjektkort__tekst">Vi vet at 170 000 mennesker i Norge ønsker å kjøpe hytte.</p>
+              <button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button>
+            </div>
+          </article>
+
+          <article class="prosjektkort" data-pris="2570000">
+            <div class="prosjektkort__bilde">
+              <img src="bilder/feriebolig.jpg" alt="Palme som speiler seg i et basseng" loading="lazy">
+            </div>
+            <div class="prosjektkort__innhold">
+              <h4><a href="feriebolig.html">Feriebolig</a></h4>
+              <p class="prosjektkort__pris">Ca. 2 570 000 kr</p>
+              <p class="prosjektkort__notat">Omregnet fra ca. 240 000 EUR · estimat</p>
+              <p class="prosjektkort__tekst">Vi vet at 100 000 mennesker i Norge ønsker å kjøpe feriebolig.</p>
+              <button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button>
+            </div>
+          </article>
+        </div>
+        <p class="tom-melding skjult">Ingen ferieboliger eller hytter passer budsjettet ditt. Prøv å dra prikken lenger til høyre.</p>
+      </section>
+
+      <section class="kortseksjon" data-kategori="omrader">
+        <h2 class="seksjon-tittel">Områder</h2>
+        <p class="omrader-notat">Ingen priser er publisert for områdene, så de påvirkes ikke av budsjettet.</p>
+        <div class="omraderad">
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Bergen</div><div class="omradekort__innhold"><h4>Bergen</h4><p>Kunne du tenke deg å kjøpe bolig i Bergen-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Drammen</div><div class="omradekort__innhold"><h4>Drammen</h4><p>Kunne du tenke deg å kjøpe bolig i Drammen-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Fredrikstad</div><div class="omradekort__innhold"><h4>Fredrikstad</h4><p>Kunne du tenke deg å kjøpe bolig i Fredrikstad-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Kristiansand</div><div class="omradekort__innhold"><h4>Kristiansand</h4><p>Kunne du tenke deg å kjøpe bolig i Kristiansand-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Moss</div><div class="omradekort__innhold"><h4>Moss</h4><p>Kunne du tenke deg å kjøpe bolig i Moss-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Oslo</div><div class="omradekort__innhold"><h4>Oslo</h4><p>Kunne du tenke deg å kjøpe bolig i Oslo-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Porsgrunn</div><div class="omradekort__innhold"><h4>Porsgrunn</h4><p>Kunne du tenke deg å kjøpe bolig i Porsgrunn-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Sandefjord</div><div class="omradekort__innhold"><h4>Sandefjord</h4><p>Kunne du tenke deg å kjøpe bolig i Sandefjord-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Stavanger</div><div class="omradekort__innhold"><h4>Stavanger</h4><p>Kunne du tenke deg å kjøpe bolig i Stavanger-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Trondheim</div><div class="omradekort__innhold"><h4>Trondheim</h4><p>Kunne du tenke deg å kjøpe bolig i Trondheim-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Tønsberg</div><div class="omradekort__innhold"><h4>Tønsberg</h4><p>Kunne du tenke deg å kjøpe bolig i Tønsberg-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+          <article class="omradekort"><div class="omradekort__bilde">Bilde: Ålesund</div><div class="omradekort__innhold"><h4>Ålesund</h4><p>Kunne du tenke deg å kjøpe bolig i Ålesund-omegn i løpet av de neste 5 årene?</p><button class="knapp knapp--interesse" type="button" data-interesse>❤️ Meld interesse</button></div></article>
+        </div>
+      </section>
+
+      <section class="tips">
+        <h3>Tips oss!</h3>
+        <a class="knapp knapp--tips" href="#">Tips oss om prosjekter</a>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bunnfelt">
+    <div class="wrap--smal">
+      <a class="logo" href="index.html" aria-label="Eier – til forsiden"><img src="bilder/logo-hvit.png" alt="Eier"></a>
+      <div class="bunnfelt__kolonner">
+        <div>
+          <h5>Bedrift</h5>
+          <ul><li><a href="#">Bli medlem</a></li><li><a href="#">Egenkapital</a></li><li><a href="#">Samfunnsansvar</a></li><li><a href="#">Våre partnere</a></li></ul>
+        </div>
+        <div>
+          <h5>Personvern</h5>
+          <ul><li><a href="#">Cookies</a></li><li><a href="#">Personvern</a></li></ul>
+        </div>
+        <div>
+          <h5>Kontakt oss</h5>
+          <ul><li><a href="#">Kontakt oss</a></li><li><a href="#">Pressehenvendelser</a></li><li><a href="#">Økonomihenvendelser</a></li></ul>
+        </div>
+      </div>
+      <p class="bunnfelt__folg">Følg oss: <a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">LinkedIn</a> · <a href="#">TikTok</a></p>
+      <p class="bunnfelt__org">Eier AS · Org nr. 932 692 511</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
