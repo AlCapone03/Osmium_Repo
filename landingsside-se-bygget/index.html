@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boligvelgeren – Landingsside med «Se bygget» (prototype)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="top"><b>EIER</b><span>Vevelstadsaga · prototype</span></div>
+
+<section id="landing" class="on">
+  <div class="hero">
+    <h1>Vevelstadsaga</h1>
+    <p>Finn leiligheten med solen og utsikten du ønsker deg. Filtrer, sett budsjett og sammenlign favorittene dine.</p>
+    <button class="btn white" data-go="bygg">Se bygget</button>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>24</b><span>leiligheter i bygget</span></div>
+    <div class="fact"><b>6</b><span>etasjer</span></div>
+    <div class="fact"><b>55–92 m²</b><span>størrelser</span></div>
+    <div class="fact"><b>Fra 4,0 mill.</b><span>eksempelpris</span></div>
+  </div>
+  <div class="cta">
+    <button class="mini" id="mini" data-go="bygg" aria-label="Se bygget"></button>
+    <div><h2>Se hvilke leiligheter som er ledige</h2><p class="sub">Trykk på bygget, filtrer på sol, utsikt og budsjett, og sammenlign to leiligheter side om side.</p></div>
+  </div>
+</section>
+
+<section id="bygg">
+  <div class="wrap">
+    <button class="back" data-go="landing">← Tilbake</button>
+    <h1 class="t">Finn leiligheten som passer deg</h1>
+    <p class="sub">Filtrer på sol, utsikt og budsjett. Trykk på en ledig leilighet for detaljer, og legg to i sammenligningen.</p>
+    <div class="filters">
+      <div class="fg" data-filter="sol"><b>Sol</b><div class="chips">
+        <button class="chip" data-v="Alle" aria-pressed="true">Alle</button>
+        <button class="chip" data-v="Morgen" aria-pressed="false">Morgensol</button>
+        <button class="chip" data-v="Kveld" aria-pressed="false">Kveldssol</button></div></div>
+      <div class="fg" data-filter="utsikt"><b>Utsikt</b><div class="chips">
+        <button class="chip" data-v="Alle" aria-pressed="true">Alle</button>
+        <button class="chip" data-v="Sjø" aria-pressed="false">Sjø</button>
+        <button class="chip" data-v="Park" aria-pressed="false">Park</button>
+        <button class="chip" data-v="By" aria-pressed="false">By</button></div></div>
+      <div class="fg slider"><label class="l" for="bud">Maks budsjett<output id="budut" for="bud"></output></label>
+        <input type="range" id="bud" min="35" max="80" step="1" value="80"></div>
+      <button class="reset" id="reset">Nullstill filter</button>
+    </div>
+    <div class="layout">
+      <div class="building">
+        <p class="count" id="teller" aria-live="polite"></p>
+        <div id="grid"></div>
+        <div class="legend"><span><i style="background:#fff;border:1.5px solid #dcd8d0"></i>Ledig</span><span><i style="border:2px solid #e8381c"></i>Valgt</span><span><i style="background:#eceae6"></i>Solgt</span><span><i style="background:#1f2a24"></i>I sammenligning</span></div>
+        <div class="tray" id="tray"></div>
+      </div>
+      <aside class="card" id="detalj" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="modal"><h3 id="mt">Se hvor mye du kan spare med EIER</h3><div id="spar"></div>
+    <p class="note">Eksempelberegning. Faktor må avklares med EIER.</p><button class="btn" data-close>Lukk</button></div>
+</div>
+<div class="ov" id="ov2" role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="modal wide"><h3 id="ct">Sammenlign leiligheter</h3><div id="cmpbody"></div>
+    <p class="note">Grønn hake = best på punktet. Priser er eksempeldata.</p><button class="btn" data-close>Lukk</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.PRESET='landing'</script>
+<script src="js/app.js"></script>
+</body>
+</html>
