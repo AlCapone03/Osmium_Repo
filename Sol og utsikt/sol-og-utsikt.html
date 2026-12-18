@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filter for sol og utsikt</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .rad { margin-bottom: 10px; }
+    .rad span { display: inline-block; width: 60px; font-weight: bold; }
+    .valg {
+      border: none;
+      background: #eee;
+      padding: 8px 14px;
+      margin: 3px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .valg.på { background: #c0392b; color: white; }  /* valgt knapp */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 600px;
+      margin-top: 15px;
+    }
+    .leilighet {
+      padding: 10px;
+      text-align: center;
+      border-radius: 6px;
+      color: white;
+      background: #c0392b;            
+      font-size: 13px;
+    }
+    .skjult { background: #bbb; opacity: 0.5; } 
+
+    /* Mobil: to kolonner */
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Byggoversikt</h1>
+
+  <div class="rad">
+    <span>Sol</span>
+    <button class="valg" data-gruppe="sol" data-verdi="Morgensol">Morgensol</button>
+    <button class="valg" data-gruppe="sol" data-verdi="Ettermiddagssol">Ettermiddagssol</button>
+    <button class="valg" data-gruppe="sol" data-verdi="Kveldssol">Kveldssol</button>
+  </div>
+  <div class="rad">
+    <span>Utsikt</span>
+    <button class="valg" data-gruppe="utsikt" data-verdi="Skog">Skog</button>
+    <button class="valg" data-gruppe="utsikt" data-verdi="Vann">Vann</button>
+    <button class="valg" data-gruppe="utsikt" data-verdi="Gårdsrom">Gårdsrom</button>
+  </div>
+  <button id="nullstill">Nullstill filter</button>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const leiligheter = [
+      { navn: "H0101", sol: "Morgensol",       utsikt: "Gårdsrom" },
+      { navn: "H0102", sol: "Kveldssol",       utsikt: "Skog" },
+      { navn: "H0201", sol: "Ettermiddagssol", utsikt: "Vann" },
+      { navn: "H0202", sol: "Morgensol",       utsikt: "Skog" },
+      { navn: "H0301", sol: "Kveldssol",       utsikt: "Vann" },
+      { navn: "H0302", sol: "Ettermiddagssol", utsikt: "Gårdsrom" },
+      { navn: "H0401", sol: "Kveldssol",       utsikt: "Skog" },
+      { navn: "H0402", sol: "Morgensol",       utsikt: "Vann" }
+    ];
+
+    const valgt = { sol: [], utsikt: [] };
+
+    const grid = document.getElementById("grid");
+
+    function passer(l) {
+      const solOk    = valgt.sol.length === 0    || valgt.sol.includes(l.sol);
+      const utsiktOk = valgt.utsikt.length === 0 || valgt.utsikt.includes(l.utsikt);
+      return solOk && utsiktOk;
+    }
+
+    function oppdater() {
+      grid.innerHTML = "";
+      leiligheter.forEach(function (l) {
+        const rute = document.createElement("div");
+        rute.className = "leilighet" + (passer(l) ? "" : " skjult");
+        rute.innerHTML = "<b>" + l.navn + "</b><br>" + l.sol + "<br>" + l.utsikt;
+        grid.appendChild(rute);
+      });
+    }
+    document.querySelectorAll(".valg").forEach(function (knapp) {
+      knapp.addEventListener("click", function () {
+        const liste = valgt[knapp.dataset.gruppe];
+        const verdi = knapp.dataset.verdi;
+        if (liste.includes(verdi)) {
+          liste.splice(liste.indexOf(verdi), 1);
+        } else {
+          liste.push(verdi);
+        }
+        knapp.classList.toggle("på");
+        oppdater();
+      });
+    });
+
+    document.getElementById("nullstill").addEventListener("click", function () {
+      valgt.sol = [];
+      valgt.utsikt = [];
+      document.querySelectorAll(".valg").forEach(function (k) { k.classList.remove("på"); });
+      oppdater();
+    });
+
+    oppdater();
+  </script>
+
+</body>
+</html>
