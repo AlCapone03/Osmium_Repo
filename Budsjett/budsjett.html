@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markere leiligheter innenfor budsjett</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 500px;
+      margin-top: 15px;
+    }
+    .leilighet {
+      padding: 12px;
+      text-align: center;
+      border-radius: 6px;
+      color: white;
+      transition: background 0.2s;
+    }
+    .innenfor { background: #c0392b; }              
+    .over     { background: #bbb; opacity: 0.5; }   
+
+    
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Byggoversikt</h1>
+
+  <label for="budsjett">Budsjett: <span id="verdi">5 000 000</span> kr</label><br>
+  <input type="range" id="budsjett" min="3000000" max="8000000" step="100000" value="5000000">
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const leiligheter = [
+      { navn: "H0101", pris: 3900000 },
+      { navn: "H0102", pris: 4500000 },
+      { navn: "H0201", pris: 5200000 },
+      { navn: "H0202", pris: 4800000 },
+      { navn: "H0301", pris: 6100000 },
+      { navn: "H0302", pris: 5700000 },
+      { navn: "H0401", pris: 7200000 },
+      { navn: "H0402", pris: 6800000 }
+    ];
+
+    const slider = document.getElementById("budsjett");
+    const verdi  = document.getElementById("verdi");
+    const grid   = document.getElementById("grid");
+    function oppdater() {
+      const budsjett = Number(slider.value);
+      verdi.textContent = budsjett.toLocaleString("no-NO");
+      grid.innerHTML = "";
+
+      leiligheter.forEach(function (l) {
+        const rute = document.createElement("div");
+        rute.className = "leilighet " + (l.pris <= budsjett ? "innenfor" : "over");
+        rute.textContent = l.navn + " – " + (l.pris / 1000000).toFixed(1) + " mill";
+        grid.appendChild(rute);
+      });
+    }
+    slider.addEventListener("input", oppdater);
+    oppdater();
+  </script>
+
+</body>
+</html>
