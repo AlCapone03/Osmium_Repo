@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vevelstadsaga – Leilighetsvelger</title>
+  <style>
+    :root {
+      --red: #f43512;
+      --ink: #202020;
+      --muted: #555;
+      --line: #dedede;
+      --bg: #f4f4f4;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #244cc6; outline-offset: 4px; }
+
+    .wrap { width: min(1320px, calc(100% - 48px)); margin-inline: auto; }
+    .top { background: var(--red); color: #fff; }
+    .top .wrap, .hero-bottom, .heading, .card-top, .panel-top, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .top .wrap { min-height: 76px; flex-wrap: wrap; padding-block: 12px; }
+    .brand { font-size: 26px; font-weight: 750; }
+    .menu { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+    .hero {
+      min-height: 440px;
+      background: linear-gradient(155deg, #546356, #1b2922 75%);
+      color: #fff;
+    }
+    .hero .wrap {
+      min-height: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-block: 24px 36px;
+    }
+    .eyebrow { font-size: 13px; letter-spacing: .12em; }
+    h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.1; }
+    .hero-bottom p:last-child { margin-top: 8px; }
+    .pill {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    main { padding-block: 44px; }
+    .heading { align-items: baseline; flex-wrap: wrap; }
+    .intro { margin-top: 10px; }
+    .note { color: var(--muted); font-size: 14px; }
+    .legend {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: white;
+      border: 1px solid #aaa;
+    }
+    .legend .chosen::before { background: var(--red); border-color: var(--red); }
+    .legend .sold::before { background: #aaa; }
+
+    .floor {
+      display: grid;
+      grid-template-columns: 125px repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 16px;
+      padding-block: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .floor-label { align-self: center; }
+    .floor-label h3 { font-size: 18px; }
+    .card {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      width: 100%;
+      min-height: 174px;
+      padding: 18px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: white;
+      color: inherit;
+      text-align: left;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+    .card:not(:disabled):hover, .card[aria-expanded="true"] {
+      border-color: var(--red);
+    }
+    .card:disabled { cursor: default; color: var(--muted); }
+    .card-top { align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+    .number { font-size: 24px; font-weight: 700; }
+    .status { color: var(--muted); font-size: 13px; }
+    .action { font-weight: 650; }
+    footer { border-top: 1px solid var(--line); padding-block: 18px; }
+
+    dialog {
+      inset: 0 0 0 auto;
+      margin: 0;
+      width: min(400px, 100%);
+      max-width: 100%;
+      height: 100%;
+      max-height: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 12px 0 0 12px;
+      color: var(--ink);
+    }
+    dialog::backdrop { background: #0005; }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 28px;
+    }
+    .panel-top { align-items: start; }
+    .close, .cta { border: 0; border-radius: 8px; padding: 10px 14px; }
+    .close { background: var(--bg); white-space: nowrap; }
+    .cta { background: var(--red); color: white; font-weight: 700; width: 100%; }
+    dl { margin: 20px 0; }
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    dd { margin: 0; font-weight: 700; text-align: right; }
+    .panel h3 { margin-top: 12px; }
+    .panel-bottom { margin-top: auto; padding-top: 32px; }
+    .panel-bottom p { margin-block: 8px; }
+    .center { text-align: center; }
+
+    @media (max-width: 900px) {
+      .floor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .floor-label { grid-column: 1 / -1; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero-bottom, footer { align-items: flex-start; flex-direction: column; }
+      .floor { gap: 12px; }
+      .card { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="brand">eier</span>
+      <nav class="menu" aria-label="Hovedmeny">
+        <span>Prosjekter</span><span>Aktuelt</span><span>Ambassadører</span>
+        <span>Modellen</span><span>Om oss</span><span>Registrer nå →</span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="project-title">
+    <div class="wrap">
+      <p>Prosjekter / Vevelstadsaga</p>
+      <div class="hero-bottom">
+        <div>
+          <p class="eyebrow">LANGHUS · PLANLEGGES</p>
+          <h1 id="project-title">Vevelstadsaga</h1>
+          <p>Et nytt kapittel på Langhus.</p>
+        </div>
+        <a class="pill" href="#leiligheter">Se leilighetene ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="leiligheter">
+    <div class="heading">
+      <h2>Finn leiligheten som passer deg</h2>
+      <p class="note">6 etasjer · 24 eksempelboliger</p>
+    </div>
+    <p class="intro">
+      Utforsk leilighetene etasje for etasje. Velg et kort for å se nærmere på boligen.
+    </p>
+    <p class="note">
+      Bolignumre, areal og status er eksempeldata. Priser er ikke publisert.
+    </p>
+    <div class="legend" aria-label="Statusforklaring">
+      <span>Ledig</span><span class="chosen">Valgt</span><span class="sold">Solgt</span>
+    </div>
+    <div id="floors"></div>
+    <footer class="note">
+      <p>Illustrasjon av boligvelgeren – ikke et salgstilbud.
+         Endelig boligfordeling og priser er ikke bekreftet.</p>
+      <span>Spørsmål? Kontakt Eier →</span>
+    </footer>
+  </main>
+
+  <dialog id="details" aria-labelledby="panel-title">
+    <div class="panel">
+      <div class="panel-top">
+        <div>
+          <h2 id="panel-title"></h2>
+          <p class="note">Vevelstadsaga · Langhus</p>
+        </div>
+        <form method="dialog">
+          <button class="close" autofocus>Lukk ×</button>
+        </form>
+      </div>
+
+      <dl>
+        <div class="fact"><dt>Etasje</dt><dd id="detail-floor"></dd></div>
+        <div class="fact"><dt>Størrelse</dt><dd id="detail-size"></dd></div>
+        <div class="fact"><dt>Rom</dt><dd id="detail-rooms"></dd></div>
+        <div class="fact"><dt>Pris</dt><dd>Ikke publisert</dd></div>
+      </dl>
+
+      <h3>Solforhold</h3>
+      <p>Solforhold er ikke bekreftet.</p>
+      <h3>Utsikt</h3>
+      <p>Informasjon om utsikt kommer.</p>
+
+      <div class="panel-bottom">
+        <p class="note">Etasje, størrelse og rom er eksempeldata.<br>
+          Endelige boligopplysninger er ikke bekreftet.</p>
+        <button class="cta" id="interest" type="button">Meld interesse</button>
+        <p class="note center">Det er helt uforpliktende.</p>
+        <p class="note center" id="interest-message" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const byId = id => document.getElementById(id);
+    const floors = byId("floors");
+    const panel = byId("details");
+    const soldUnits = new Set([603, 302, 203]);
+    const layouts = [[4, 96], [3, 75], [2, 54], [3, 83]];
+    let selected = null;
+
+    for (let floor = 6; floor >= 1; floor--) {
+      const row = document.createElement("section");
+      row.className = "floor";
+      row.setAttribute("aria-labelledby", `floor-${floor}`);
+      row.innerHTML = `<div class="floor-label">
+        <h3 id="floor-${floor}">${floor}. etasje</h3>
+        <p class="note">4 leiligheter</p>
+      </div>`;
+
+      layouts.forEach(([rooms, size], index) => {
+        const number = floor * 100 + index + 1;
+        const sold = soldUnits.has(number);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.disabled = sold;
+        card.innerHTML = `
+          <span class="card-top">
+            <span class="number">${number}</span>
+            <span class="status">${sold ? "Solgt" : "Ledig"}</span>
+          </span>
+          <span>${rooms} rom · ${size} m²</span>
+          <span class="note">Pris ikke publisert</span>
+          <span class="action">${sold ? "Ikke tilgjengelig" : "Se leilighet →"}</span>`;
+
+        if (!sold) {
+          card.setAttribute("aria-haspopup", "dialog");
+          card.setAttribute("aria-controls", "details");
+          card.setAttribute("aria-expanded", "false");
+          card.addEventListener("click", () => {
+            selected = card;
+            card.setAttribute("aria-expanded", "true");
+            byId("panel-title").textContent = `Leilighet ${number}`;
+            byId("detail-floor").textContent = `${floor}. etasje`;
+            byId("detail-size").textContent = `${size} m²`;
+            byId("detail-rooms").textContent = `${rooms} rom`;
+            byId("interest-message").textContent = "";
+            panel.showModal();
+          });
+        }
+        row.append(card);
+      });
+
+      floors.append(row);
+    }
+
+    panel.addEventListener("close", () => {
+      if (selected) {
+        selected.setAttribute("aria-expanded", "false");
+        selected.focus();
+        selected = null;
+      }
+    });
+
+    byId("interest").addEventListener("click", () => {
+      byId("interest-message").textContent =
+        "Dette er en demonstrasjon. Ingen interesse er sendt inn.";
+    });
+  </script>
+</body>
+</html>
