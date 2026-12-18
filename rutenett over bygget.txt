@@ -1,0 +1,1383 @@
+import React from "react";
+import styled from "styled-components";
+
+const StyledFinnleilighetensompasserdegspan = styled.span`
+  color: var(--color-grey-20, #333333);
+  font-size: 27.50px;
+  font-family: Inter;
+  font-weight: 700;
+  word-wrap: break-word;
+`;
+
+const StyledFinnleilighetensompasserdeg = styled.p`
+  align-self: stretch;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledKlikkpenledigboligforsedetaljerspan = styled.span`
+  color: var(--color-grey-40, #666666);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const StyledKlikkpenledigboligforsedetaljer = styled.p`
+  align-self: stretch;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const Styled6etgspan = styled.span`
+  color: var(--color-grey-53, #888888);
+  font-size: 12.90px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled6etg = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledTextspan = styled.span`
+  color: var(--markering-601-tekst, white);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText01span = styled.span`
+  color: var(--markering-602-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText01 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText02span = styled.span`
+  color: var(--markering-603-tekst, #AAAAAA);
+  font-size: 14.40px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText02 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText03span = styled.span`
+  color: var(--markering-604-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText03 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const Styled5etgspan = styled.span`
+  color: var(--color-grey-53, #888888);
+  font-size: 13px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled5etg = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText04span = styled.span`
+  color: var(--markering-501-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText04 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText05span = styled.span`
+  color: var(--markering-502-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText05 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText06span = styled.span`
+  color: var(--markering-503-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText06 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText07span = styled.span`
+  color: var(--markering-504-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText07 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const Styled4etgspan = styled.span`
+  color: var(--color-grey-53, #888888);
+  font-size: 12.80px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled4etg = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText08span = styled.span`
+  color: var(--markering-401-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText08 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText09span = styled.span`
+  color: var(--markering-402-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText09 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText10span = styled.span`
+  color: var(--markering-403-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText10 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText11span = styled.span`
+  color: var(--markering-404-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText11 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const Styled3etgspan = styled.span`
+  color: var(--color-grey-53, #888888);
+  font-size: 12.80px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled3etg = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText12span = styled.span`
+  color: var(--markering-301-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText12 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText13span = styled.span`
+  color: var(--markering-302-tekst, #AAAAAA);
+  font-size: 14.40px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText13 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText14span = styled.span`
+  color: var(--markering-303-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText14 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText15span = styled.span`
+  color: var(--markering-304-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText15 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const Styled2etgspan = styled.span`
+  color: var(--color-grey-53, #888888);
+  font-size: 12.80px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled2etg = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText16span = styled.span`
+  color: var(--markering-201-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText16 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText17span = styled.span`
+  color: var(--markering-202-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText17 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText18span = styled.span`
+  color: var(--markering-203-tekst, #AAAAAA);
+  font-size: 14.40px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText18 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText19span = styled.span`
+  color: var(--markering-204-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText19 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const Styled1etgspan = styled.span`
+  color: var(--color-grey-53, #888888);
+  font-size: 13px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled1etg = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText20span = styled.span`
+  color: var(--markering-101-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText20 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText21span = styled.span`
+  color: var(--markering-102-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText21 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText22span = styled.span`
+  color: var(--markering-103-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText22 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledText23span = styled.span`
+  color: var(--markering-104-tekst, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledText23 = styled.p`
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledBackground = styled.div`
+  width: 14px;
+  height: 14px;
+  background: var(--color-grey-95-3, #FDECEA);
+  border-radius: 4px;
+`;
+
+const StyledLedigspan = styled.span`
+  color: var(--color-grey-20, #333333);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const StyledLedig = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledBackground01 = styled.div`
+  width: 14px;
+  height: 14px;
+  background: var(--color-red-46, #C0392B);
+  border-radius: 4px;
+`;
+
+const StyledValgtspan = styled.span`
+  color: var(--color-grey-20, #333333);
+  font-size: 13.20px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const StyledValgt = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledBackground02 = styled.div`
+  width: 14px;
+  height: 14px;
+  background: var(--color-grey-93, #EEEEEE);
+  border-radius: 4px;
+`;
+
+const StyledSolgtspan = styled.span`
+  color: var(--color-grey-20, #333333);
+  font-size: 13.60px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const StyledSolgt = styled.p`
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledValgtboligspan = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const StyledLeilighet601span = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 27.50px;
+  font-family: Inter;
+  font-weight: 700;
+  word-wrap: break-word;
+`;
+
+const StyledLeilighet601 = styled.p`
+  align-self: stretch;
+`;
+
+const StyledLedig01span = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledEtasje01span = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled6etasjespan = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledPris01span = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled6750000krspan = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledAreal01span = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled96mspan = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledRom01span = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const Styled4span = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledSehvormyedukansparemedeier01span = styled.span`
+  color: var(--color-red-46, #C0392B);
+  font-size: 15px;
+  font-family: Inter;
+  font-weight: 500;
+  word-wrap: break-word;
+`;
+
+const StyledSehvormyedukansparemedEIER01 = styled.p`
+  align-self: stretch;
+  text-align: center;
+`;
+
+const StyledPrisarealogromereksempelverdierspan = styled.span`
+  color: var(--color-white-solid, white);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  word-wrap: break-word;
+`;
+
+const StyledPrisarealogromereksempelverdier = styled.p`
+  align-self: stretch;
+`;
+
+const StyledHeading1 = styled.div`
+  align-self: stretch;
+  padding-bottom: 1px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+`;
+
+const StyledContainer = styled.div`
+  align-self: stretch;
+  padding-bottom: 1px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+`;
+
+const StyledContainer03 = styled.div`
+  width: 50px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+`;
+
+const StyledComponent1 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-601-bakgrunn, #C0392B);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent101 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-602-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent102 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-603-bakgrunn, #EEEEEE);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent103 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-604-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledContainer06 = styled.div`
+  width: 50px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+`;
+
+const StyledComponent104 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-501-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent105 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-502-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent106 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-503-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent107 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-504-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledContainer09 = styled.div`
+  width: 50px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+`;
+
+const StyledComponent108 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-401-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent109 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-402-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent110 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-403-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent111 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-404-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledContainer12 = styled.div`
+  width: 50px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+`;
+
+const StyledComponent112 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-301-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent113 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-302-bakgrunn, #EEEEEE);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent114 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-303-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent115 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-304-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledContainer15 = styled.div`
+  width: 50px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+`;
+
+const StyledComponent116 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-201-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent117 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-202-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent118 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-203-bakgrunn, #EEEEEE);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent119 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-204-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledContainer18 = styled.div`
+  width: 50px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+`;
+
+const StyledComponent120 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-101-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent121 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-102-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent122 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-103-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledComponent123 = styled.div`
+  width: 70px;
+  height: 48px;
+  background: var(--markering-104-bakgrunn, #FDECEA);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+`;
+
+const StyledValgtbolig = styled.div`
+  align-self: stretch;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+`;
+
+const StyledEtasje = styled.div`
+  align-self: stretch;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledPris = styled.div`
+  align-self: stretch;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledAreal = styled.div`
+  align-self: stretch;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledRom = styled.div`
+  align-self: stretch;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledSehvormyedukansparemedEIER = styled.div`
+  align-self: stretch;
+  padding: 12px;
+  background: var(--color-white-solid, white);
+  overflow: hidden;
+  border-radius: 8px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+`;
+
+const StyledContainer21 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+`;
+
+const StyledContainer22 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+`;
+
+const StyledContainer23 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+`;
+
+const StyledContainer04 = styled.div`
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+`;
+
+const StyledContainer07 = styled.div`
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+`;
+
+const StyledContainer10 = styled.div`
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+`;
+
+const StyledContainer13 = styled.div`
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+`;
+
+const StyledContainer16 = styled.div`
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+`;
+
+const StyledContainer19 = styled.div`
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+`;
+
+const StyledEtasjeprisarealogrom = styled.div`
+  align-self: stretch;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+`;
+
+const StyledContainer20 = styled.div`
+  align-self: stretch;
+  padding-top: 10px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20px;
+  display: inline-flex;
+`;
+
+const StyledContainer02 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledContainer05 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledContainer08 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledContainer11 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledContainer14 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledContainer17 = styled.div`
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+`;
+
+const StyledBoliginformasjonfastpanel = styled.div`
+  width: 280px;
+  align-self: stretch;
+  padding: 24px;
+  background: var(--color-red-46, #C0392B);
+  border-radius: 16px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+  display: inline-flex;
+`;
+
+const StyledBygget = styled.div`
+  flex: 1 1 0;
+  align-self: stretch;
+  padding: 24px;
+  background: var(--color-white-solid, white);
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  display: inline-flex;
+`;
+
+const StyledContainer01 = styled.div`
+  width: 1100px;
+  max-width: 1100px;
+  padding-top: 22px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24px;
+  display: inline-flex;
+`;
+
+const StyledFrame = styled.div`
+  width: 1920px;
+  padding: 40px;
+  left: 100px;
+  top: 100px;
+  position: absolute;
+  background: linear-gradient(0deg, var(--color-grey-94-2, #F3F1EB) 0%, var(--color-grey-94-2, #F3F1EB) 100%), var(--color-white-solid, white);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  display: inline-flex;
+`;
+
+const StyledHtmltest1htmlhtmlbyhtmltodesignFREEversion02122026214628CET = styled.div`
+  position: relative;
+  background: #444444;
+`;
+
+export const HtmlTest1HtmlHtmlByHtmlToDesignFreeVersion02122026214628Cet = () => {
+  return (
+    <div>
+      <StyledFrame>
+        <StyledHeading1>
+          <StyledFinnleilighetensompasserdeg><StyledFinnleilighetensompasserdegspan>Finn leiligheten som passer deg</StyledFinnleilighetensompasserdegspan></StyledFinnleilighetensompasserdeg>
+        </StyledHeading1>
+        <StyledContainer>
+          <StyledKlikkpenledigboligforsedetaljer><StyledKlikkpenledigboligforsedetaljerspan>Klikk på en ledig bolig for å se detaljer</StyledKlikkpenledigboligforsedetaljerspan></StyledKlikkpenledigboligforsedetaljer>
+        </StyledContainer>
+        <StyledContainer01>
+          <StyledBygget>
+            <StyledContainer02>
+              <StyledContainer03>
+                <Styled6etg><Styled6etgspan>6. etg</Styled6etgspan></Styled6etg>
+              </StyledContainer03>
+              <StyledContainer04>
+                <StyledComponent1>
+                  <StyledText><StyledTextspan>601</StyledTextspan></StyledText>
+                </StyledComponent1>
+                <StyledComponent101>
+                  <StyledText01><StyledText01span>602</StyledText01span></StyledText01>
+                </StyledComponent101>
+                <StyledComponent102>
+                  <StyledText02><StyledText02span>603</StyledText02span></StyledText02>
+                </StyledComponent102>
+                <StyledComponent103>
+                  <StyledText03><StyledText03span>604</StyledText03span></StyledText03>
+                </StyledComponent103>
+              </StyledContainer04>
+            </StyledContainer02>
+            <StyledContainer05>
+              <StyledContainer06>
+                <Styled5etg><Styled5etgspan>5. etg</Styled5etgspan></Styled5etg>
+              </StyledContainer06>
+              <StyledContainer07>
+                <StyledComponent104>
+                  <StyledText04><StyledText04span>501</StyledText04span></StyledText04>
+                </StyledComponent104>
+                <StyledComponent105>
+                  <StyledText05><StyledText05span>502</StyledText05span></StyledText05>
+                </StyledComponent105>
+                <StyledComponent106>
+                  <StyledText06><StyledText06span>503</StyledText06span></StyledText06>
+                </StyledComponent106>
+                <StyledComponent107>
+                  <StyledText07><StyledText07span>504</StyledText07span></StyledText07>
+                </StyledComponent107>
+              </StyledContainer07>
+            </StyledContainer05>
+            <StyledContainer08>
+              <StyledContainer09>
+                <Styled4etg><Styled4etgspan>4. etg</Styled4etgspan></Styled4etg>
+              </StyledContainer09>
+              <StyledContainer10>
+                <StyledComponent108>
+                  <StyledText08><StyledText08span>401</StyledText08span></StyledText08>
+                </StyledComponent108>
+                <StyledComponent109>
+                  <StyledText09><StyledText09span>402</StyledText09span></StyledText09>
+                </StyledComponent109>
+                <StyledComponent110>
+                  <StyledText10><StyledText10span>403</StyledText10span></StyledText10>
+                </StyledComponent110>
+                <StyledComponent111>
+                  <StyledText11><StyledText11span>404</StyledText11span></StyledText11>
+                </StyledComponent111>
+              </StyledContainer10>
+            </StyledContainer08>
+            <StyledContainer11>
+              <StyledContainer12>
+                <Styled3etg><Styled3etgspan>3. etg</Styled3etgspan></Styled3etg>
+              </StyledContainer12>
+              <StyledContainer13>
+                <StyledComponent112>
+                  <StyledText12><StyledText12span>301</StyledText12span></StyledText12>
+                </StyledComponent112>
+                <StyledComponent113>
+                  <StyledText13><StyledText13span>302</StyledText13span></StyledText13>
+                </StyledComponent113>
+                <StyledComponent114>
+                  <StyledText14><StyledText14span>303</StyledText14span></StyledText14>
+                </StyledComponent114>
+                <StyledComponent115>
+                  <StyledText15><StyledText15span>304</StyledText15span></StyledText15>
+                </StyledComponent115>
+              </StyledContainer13>
+            </StyledContainer11>
+            <StyledContainer14>
+              <StyledContainer15>
+                <Styled2etg><Styled2etgspan>2. etg</Styled2etgspan></Styled2etg>
+              </StyledContainer15>
+              <StyledContainer16>
+                <StyledComponent116>
+                  <StyledText16><StyledText16span>201</StyledText16span></StyledText16>
+                </StyledComponent116>
+                <StyledComponent117>
+                  <StyledText17><StyledText17span>202</StyledText17span></StyledText17>
+                </StyledComponent117>
+                <StyledComponent118>
+                  <StyledText18><StyledText18span>203</StyledText18span></StyledText18>
+                </StyledComponent118>
+                <StyledComponent119>
+                  <StyledText19><StyledText19span>204</StyledText19span></StyledText19>
+                </StyledComponent119>
+              </StyledContainer16>
+            </StyledContainer14>
+            <StyledContainer17>
+              <StyledContainer18>
+                <Styled1etg><Styled1etgspan>1. etg</Styled1etgspan></Styled1etg>
+              </StyledContainer18>
+              <StyledContainer19>
+                <StyledComponent120>
+                  <StyledText20><StyledText20span>101</StyledText20span></StyledText20>
+                </StyledComponent120>
+                <StyledComponent121>
+                  <StyledText21><StyledText21span>102</StyledText21span></StyledText21>
+                </StyledComponent121>
+                <StyledComponent122>
+                  <StyledText22><StyledText22span>103</StyledText22span></StyledText22>
+                </StyledComponent122>
+                <StyledComponent123>
+                  <StyledText23><StyledText23span>104</StyledText23span></StyledText23>
+                </StyledComponent123>
+              </StyledContainer19>
+            </StyledContainer17>
+            <StyledContainer20>
+              <StyledContainer21>
+                <StyledBackground />
+                <StyledLedig><StyledLedigspan>Ledig</StyledLedigspan></StyledLedig>
+              </StyledContainer21>
+              <StyledContainer22>
+                <StyledBackground01 />
+                <StyledValgt><StyledValgtspan>Valgt</StyledValgtspan></StyledValgt>
+              </StyledContainer22>
+              <StyledContainer23>
+                <StyledBackground02 />
+                <StyledSolgt><StyledSolgtspan>Solgt</StyledSolgtspan></StyledSolgt>
+              </StyledContainer23>
+            </StyledContainer20>
+          </StyledBygget>
+          <StyledBoliginformasjonfastpanel>
+            <StyledValgtbolig>
+              <div><StyledValgtboligspan>VALGT BOLIG</StyledValgtboligspan></div>
+              <StyledLeilighet601><StyledLeilighet601span>Leilighet 601</StyledLeilighet601span></StyledLeilighet601>
+              <div><StyledLedig01span>Ledig</StyledLedig01span></div>
+            </StyledValgtbolig>
+            <StyledEtasjeprisarealogrom>
+              <StyledEtasje>
+                <div><StyledEtasje01span>Etasje</StyledEtasje01span></div>
+                <div><Styled6etasjespan>6. etasje</Styled6etasjespan></div>
+              </StyledEtasje>
+              <StyledPris>
+                <div><StyledPris01span>Pris</StyledPris01span></div>
+                <div><Styled6750000krspan>6 750 000 kr</Styled6750000krspan></div>
+              </StyledPris>
+              <StyledAreal>
+                <div><StyledAreal01span>Areal</StyledAreal01span></div>
+                <div><Styled96mspan>96 m²</Styled96mspan></div>
+              </StyledAreal>
+              <StyledRom>
+                <div><StyledRom01span>Rom</StyledRom01span></div>
+                <div><Styled4span>4</Styled4span></div>
+              </StyledRom>
+            </StyledEtasjeprisarealogrom>
+            <StyledSehvormyedukansparemedEIER>
+              <StyledSehvormyedukansparemedEIER01><StyledSehvormyedukansparemedeier01span>se hvor mye du kan spare med EIER</StyledSehvormyedukansparemedeier01span></StyledSehvormyedukansparemedEIER01>
+            </StyledSehvormyedukansparemedEIER>
+            <StyledPrisarealogromereksempelverdier><StyledPrisarealogromereksempelverdierspan>Pris, areal og rom er eksempelverdier.</StyledPrisarealogromereksempelverdierspan></StyledPrisarealogromereksempelverdier>
+          </StyledBoliginformasjonfastpanel>
+        </StyledContainer01>
+      </StyledFrame>
+    </div>
+  );
+};
